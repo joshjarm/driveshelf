@@ -1,8 +1,12 @@
 # DriveShelf
 
-Track your drives, plan your bays and RAID pools, from a pile of disks to a rack of servers.
+**Know what you have. See what fits. Plan what’s next.**
 
-DriveShelf is a single-file web app. Open `index.html` in any modern browser: nothing to install, no build step, no server, no account. It can also run as an app on a NAS so every device shares the same data: see [Run it on TrueNAS](#run-it-on-truenas).
+DriveShelf is a visual storage inventory and capacity planning tool for engineers, system administrators, and storage professionals. Whether you're designing your first NAS, expanding an existing storage array, or managing drives across multiple servers, DriveShelf helps you understand your hardware and make informed storage decisions before you deploy.
+
+Map drives to physical bays and compare RAID and ZFS layouts to see how much usable space you’ll get and how many drive failures each layout can tolerate.
+
+Open `index.html` in any modern browser to get started without an installation, build step, or account. You can also [run DriveShelf on TrueNAS](#run-it-on-truenas) to share your inventory and plans across devices.
 
 ## Who it's for
 
