@@ -8,7 +8,7 @@ const zlib = require('node:zlib');
 const { scanTrueNAS } = require('./truenas');
 const { createFiles } = require('./files');
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.3';
 const MAX_BODY = 10 * 1024 * 1024;
 const MAX_SCAN_BODY = 100 * 1024 * 1024;
 const HISTORY_KEEP = 30;

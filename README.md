@@ -8,6 +8,17 @@ Map drives to physical bays and compare RAID and ZFS layouts to see how much usa
 
 Open `index.html` in any modern browser to get started without an installation, build step, or account. You can also [run DriveShelf on TrueNAS](#run-it-on-truenas) to share your inventory and plans across devices.
 
+## Screenshots
+
+### Servers & Bays
+![DriveShelf Servers and Bays Dashboard](docs/screenshots/dashboard.png)
+
+### Pools, RAID/ZFS Capacity & Datasets
+![DriveShelf Pools and Dataset Breakdown](docs/screenshots/pools.png)
+
+### Disk Usage — WizTree-Style Storage Analyzer
+![DriveShelf Full-Page Disk Usage Treemap Analyzer](docs/screenshots/disk-usage.png)
+
 ## Who it's for
 
 On first launch DriveShelf asks what you're planning and sets itself up to match:
@@ -28,7 +39,7 @@ Nothing is locked in. Add or remove servers any time, or reopen the setup from *
 - **Saved layouts and notes**: snapshot different plans and switch between them; attach notes to drives, vdevs and pools.
 - **Customizable UI**: drag-and-drop section grid, saved views, 40+ themes, density and scale settings.
 - **NAS sync**: fill in drives, pools, vdevs and datasets from a TrueNAS box with one click, or paste the output of a read-only command from any NAS or Linux machine with ZFS.
-- **Disk usage**: a map of what really uses the space on your NAS, like WizTree. The Datasets view splits every pool and dataset into its own files, snapshots, child datasets and reservations. The Files view (app on the NAS only) scans folders and shows the biggest folders, files and file types.
+- **Disk usage**: a full-page WizTree-style map of what really uses the space on your NAS. The Datasets view splits every pool and dataset into its own files, snapshots, child datasets and reservations. The Files view (app on the NAS) runs a fast native multi-threaded scanner with a 3D cushion treemap, custom file-type colors, persistent scan archives, scan comparison, BLAKE3 duplicate verification, safe live file preview, and local PC/Dolphin mount-mapping launchers.
 - **Undo** for every change that moves or removes data.
 
 ## Saving
@@ -101,18 +112,20 @@ Needs the app on the NAS. The app can only see folders you mount into it, so mou
       - /mnt/tank:/scan/tank:ro
 ```
 
-Update the app, open **Disk usage ▸ Files**, and choose **Scan**. DriveShelf reads every folder below and shows:
+Update the app, open **Disk Usage**, and choose **Scan**. DriveShelf walks every folder below using a native multi-threaded C scanner (with a Node fallback) and shows:
 
-- a map and list of folders and files, by the space they take on disk (after compression), and their own size;
-- the biggest files and the file types that take the most space.
+- an interactive 3D cushion treemap and folder tree by allocated space (after compression) or logical size, with customizable file-type color rules;
+- the biggest files, file-type breakdowns, fast search/filtering, and 3-stage BLAKE3 duplicate verification;
+- persistent scan archives saved under `DATA_DIR/scans/` so offline or disconnected pools stay browsable, searchable, exportable (JSON, CSV, `.gz`), and comparable across snapshots;
+- safe live file preview and a PC file/Dolphin launcher using configurable mount-path mappings.
 
 Good to know:
 
-- A scan only reads. It doesn't follow links, counts hard-linked files once and skips `.zfs` snapshot folders. Snapshots aren't files, so they show only in the Datasets view.
+- A scan only reads. It doesn't follow symlinks, counts hard-linked files once, skips `.zfs` snapshot folders, and skips TrueNAS app/system folders (`.ix-apps`, `ix-apps`, `ix-applications`, `.system`) by default. Snapshots aren't files, so they show only in the Datasets view.
 - The app reads as its own user (568, `apps`, in the YAML above). Folders that user can't open are counted and listed as unreadable, and the totals are low. To see everything, run the app as root (`user: "0:0"`); keep the `:ro` on the scan mounts.
-- A pool with millions of files takes a few minutes. The results are kept in memory until the next scan or until the app restarts.
+- Live scan results stay in memory for fast browsing, and you can save any scan as a persistent archive in `DATA_DIR/scans/` (or import/export WizTree-compatible CSVs) so it survives app restarts.
 - Anyone who can open DriveShelf can see your file and folder names. Set `DRIVESHELF_PASSWORD` if others can reach it.
-- Click **Browse files** on a dataset to open its folder in the Files view.
+- Click **Browse files** on a dataset to open its folder in the Disk Usage analyzer.
 
 ## Run it on any server with Docker
 
@@ -160,3 +173,7 @@ Everything lives in `index.html`: plain HTML, CSS and JavaScript with no depende
 Bays across all servers are stored as one flat array, and each server owns a contiguous slice of it. Drive placement, selection, drag-and-drop and undo work the same within a server and across servers, and a drives-only inventory is simply the case of zero servers. Setup choices only change data (which servers exist, which sections are visible), so there's a single code path for every kind of user.
 
 The optional server is a few Node files that use only built-in modules. It serves the same `index.html` and stores the data, and the page detects it automatically. Opened straight from disk, it works as before.
+
+## License
+
+DriveShelf is licensed under the [GNU General Public License v3.0](LICENSE).

@@ -9,7 +9,8 @@ FROM node:24-alpine
 
 LABEL org.opencontainers.image.source="https://github.com/joshjarm/DriveShelf" \
       org.opencontainers.image.title="DriveShelf" \
-      org.opencontainers.image.description="Drive inventory, bay and RAID pool planner, with an optional small server that shares your data across devices."
+      org.opencontainers.image.description="Drive inventory, bay and RAID pool planner, with an optional small server that shares your data across devices." \
+      org.opencontainers.image.licenses="GPL-3.0-or-later"
 
 WORKDIR /app
 COPY index.html ./

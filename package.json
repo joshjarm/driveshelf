@@ -1,8 +1,9 @@
 {
   "name": "driveshelf",
-  "version": "0.2.0",
+  "version": "0.3.3",
   "private": true,
   "description": "Track your drives, plan your bays and RAID pools.",
+  "license": "GPL-3.0-or-later",
   "scripts": {
     "start": "node server/server.js",
     "test": "node --test --test-concurrency=1"
